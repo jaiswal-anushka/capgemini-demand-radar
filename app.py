@@ -197,12 +197,25 @@ st.markdown("<span class='muted'>Where should Capgemini start at VW, BMW and Mer
             "<b>AI reads, rules decide, people approve.</b></span>", unsafe_allow_html=True)
 c = st.columns(5)
 labels = [x["label"] for x in IDEAS.values() if x.get("status") in {"scored", "candidate"}]
-c[0].metric("Pursue", labels.count("Pursue"))
+new_p = sum(1 for x in IDEAS.values() if x["label"] == "Pursue" and x.get("demand_type") == "New demand")
+c[0].metric("Pursue", labels.count("Pursue"), f"{new_p} new · {labels.count('Pursue') - new_p} overlap",
+            delta_color="off", help="Ideas that overlap an open pursuit are routed to that pursuit as incremental scope, not counted as new demand.")
 c[1].metric("Validate first", labels.count("Validate first"))
 c[2].metric("Do not pursue", labels.count("Do not pursue"))
 ab = sum(1 for s_ in R.signals.values() if R.grade(s_["signal_id"]) in {"A", "B"})
 c[3].metric("Signals (A or B grade)", f"{len(R.signals)} ({ab / len(R.signals):.0%})")
 c[4].metric("As of", S.as_of.strftime("%d %b %Y"))
+
+with st.expander("For the panel: reproduce the demo in five minutes (sample inputs included)"):
+    st.markdown("""
+1. **Shortlist** tab: three accounts, each with expansion and whitespace ideas. Open *Do not pursue* under any account to see the reasons and reopen triggers.
+2. **Idea cards** tab → pick **B2**. Read *What is incremental*, *Why now* (hover the source tags), *Evidence confidence and what is missing*, and the *Rules trace*.
+3. **Test an idea** tab → click **Trap: battery passport** → **Interpret and test**. Gemini (or the offline reader) interprets it; rule R4 rejects it. Try **New: warranty triage** for an idea that passes.
+4. **What-if** tab → choose **W1** → **Run what-if**: confirming one fact moves V3 to Pursue. Then **W3** (BMW's payback rule holds B3) and **W7** (EE-PDM confirmed moves M4 to Pursue). **N4** removes one input.
+5. **Idea cards** → **Human review**: tick the pre-outreach checks, **Approve for outreach**, then **Record outcome**. See them in **Review & export**, with the CRM file.
+
+Sample inputs to paste: *"Stellantis rolled out 100+ AI use cases with Microsoft, so VW should too"* (Test an idea) and the *SAP partner model* example (Add a signal). The **Evaluation** tab grades everything against a 40-item answer key.
+""")
 
 tabs = st.tabs(["Shortlist", "Idea cards", "Test an idea", "Add a signal", "What-if", "Review & export",
                 "Evaluation", "Data & sources", "About"])
@@ -228,6 +241,15 @@ def render_card(x: dict, key: str, full: bool = True):
     st.markdown(f"<div class='card-title'>{x['idea_id']} · {html.escape(x['title'])}</div>", unsafe_allow_html=True)
     if (not blind or revealed) and x["label"] != "Do not pursue":
         st.markdown(f"<span class='muted'>{html.escape(x['label_reason'])}</span>", unsafe_allow_html=True)
+        info = []
+        if x.get("demand_type"):
+            info.append(chip(x["demand_type"] + ("" if x["demand_type"] == "New demand" else ": incremental scope, not new demand"),
+                             "soft" if x["demand_type"] == "New demand" else "warn"))
+        if x.get("confidence"):
+            info.append(chip(f"Evidence confidence: {x['confidence']['level']} ({x['confidence']['passed']}/4 checks)",
+                             {"High": "pursue", "Medium": "validate", "Low": "dnp"}[x["confidence"]["level"]]))
+        if info:
+            st.markdown(" ".join(info), unsafe_allow_html=True)
     elif blind:
         if st.button("Reveal label", key=f"rv_{key}"):
             st.session_state[f"reveal_{key}"] = True
@@ -252,8 +274,17 @@ def render_card(x: dict, key: str, full: bool = True):
 
     left, right = st.columns([3, 2], gap="large")
     with left:
-        st.markdown("**What**")
+        st.markdown("**What to sell**")
         st.markdown(x.get("what", ""))
+        caps = [r.capabilities[c] for c in x.get("capabilities", []) if c in r.capabilities]
+        if caps:
+            st.markdown("<span class='small'><b>Capgemini capability matched:</b> " + "; ".join(
+                f"<a href='{c['source_url']}' target='_blank'>{c['capability_id']} {html.escape(c['offer'])}</a> (proof: {c['evidence'].lower()})"
+                for c in caps) + "</span>", unsafe_allow_html=True)
+        if x.get("incremental"):
+            st.markdown("**What is incremental**")
+            st.markdown(x["incremental"].replace("Builds on:", "**Builds on:**").replace(" Adds:", "  \n**Adds:**")
+                        .replace(" Why it matters:", "  \n**Why it matters to the client:**"))
         st.markdown("**Why now**")
         st.markdown(linkify(x.get("why_now", ""), r))
         if x.get("proof_offer"):
@@ -277,6 +308,13 @@ def render_card(x: dict, key: str, full: bool = True):
         st.markdown(f"{x.get('next_step', '')}  \n{chip(r.channels.get(x.get('channel', ''), x.get('channel', '')))}"
                     + (chip('via ' + x['partner']) if x.get('partner') else ""), unsafe_allow_html=True)
     with right:
+        cf = x.get("confidence")
+        if cf:
+            st.markdown(f"**Evidence confidence: {cf['level']}**")
+            st.markdown("\n".join(f"- {'✅' if ok else '⬜'} {name}" for name, ok in cf["checks"]))
+            if cf["missing"]:
+                st.markdown("**What is missing**")
+                st.markdown("\n".join(f"- {m_}" for m_ in cf["missing"]))
         st.markdown("**Buyer and buying group**")
         for b in x.get("buyers", []):
             if b["status"] == "current":
@@ -349,8 +387,31 @@ def render_card(x: dict, key: str, full: bool = True):
 
 def review_controls(x: dict, key: str):
     opened = st.session_state.opened.setdefault(x["idea_id"], time.time())
-    with st.expander("Human review: accept, edit, override, flag"):
-        st.caption("A person owns the final call. Overrides and flags need a reason; everything is logged with time and reviewer.")
+    with st.expander("Human review: approve for outreach, record outcomes, accept, edit, override"):
+        st.caption("A person owns the final call. Nothing reaches the client or the CRM until this gate is passed. Everything is logged with time and reviewer.")
+        log = st.session_state.log
+        if x["label"] == "Do not pursue":
+            st.info("Do-not-pursue ideas cannot be approved for outreach. Reopen them below with a reason if the facts have changed.")
+        else:
+            st.markdown("**Before outreach**: the account team confirms each point")
+            ticks = [st.checkbox(c_, key=f"chk_{key}_{i}") for i, c_ in enumerate(review.OUTREACH_CHECKS)]
+            done = x["idea_id"] in review.approved(log)
+            if done:
+                st.success("Approved for outreach. It now appears in the CRM export.")
+            elif st.button("Approve for outreach", key=f"ap_{key}", disabled=not all(ticks), type="primary"):
+                st.session_state.log.append(review.entry(st.session_state.get("reviewer", ""), x["idea_id"], "approve_outreach",
+                                                          "outreach", "", "approved", "; ".join(review.OUTREACH_CHECKS),
+                                                          time.time() - opened))
+                st.rerun()
+            st.markdown("**After outreach**: record what happened (feeds the quarterly review)")
+            oc1, oc2 = st.columns([2, 3])
+            outcome = oc1.selectbox("Outcome", review.OUTCOMES, key=f"oc_{key}")
+            note = oc2.text_input("Note", key=f"ocn_{key}", placeholder="e.g. CIO wants a proposal by Feb")
+            if st.button("Record outcome", key=f"ocb_{key}"):
+                st.session_state.log.append(review.entry(st.session_state.get("reviewer", ""), x["idea_id"], "outcome",
+                                                          "outcome", review.outcomes(log).get(x["idea_id"], ""), outcome, note))
+                st.toast(f"Outcome recorded: {outcome}")
+            st.divider()
         c1, c2 = st.columns(2)
         with c1:
             if st.button("Accept card", key=f"acc_{key}", type="primary"):
@@ -430,7 +491,10 @@ with tabs[0]:
                     if x["label"] != "Pursue":
                         st.markdown(f"<span class='small muted'>{html.escape(x['label_reason'])}</span>", unsafe_allow_html=True)
                     if x["overlaps"]["pursuits"]:
-                        st.markdown(chip(f"overlaps open pursuit {x['overlaps']['pursuits'][0]['pursuit_id']} (assumed)", "warn"), unsafe_allow_html=True)
+                        st.markdown(chip(f"adds to open pursuit {x['overlaps']['pursuits'][0]['pursuit_id']} (assumed): not new demand", "warn"),
+                                    unsafe_allow_html=True)
+                    if x.get("confidence"):
+                        st.markdown(f"<span class='small muted'>Evidence confidence: {x['confidence']['level']}</span>", unsafe_allow_html=True)
                     with st.expander("Full card"):
                         render_card(x, f"sl_{iid}", full=False)
             with st.expander(f"Do not pursue ({len(acc['dnp'])})"):
@@ -525,7 +589,8 @@ with tabs[2]:
                     ("Works on an incumbent's platform", it["works_on_incumbent_platform"]),
                     ("Brings IP / governs / BOT", it["brings_ip_or_bot"]), ("Needs staff transfer", it["requires_staff_transfer"]),
                     ("Claims an existing Capgemini contract", it["claims_existing_capgemini_contract"]),
-                    ("Payback (months)", it.get("payback_months") or "-")]
+                    ("Payback (months)", it.get("payback_months") or "-"),
+                    ("Capgemini capabilities matched", ", ".join(f"{c} {R.capabilities[c]['offer']}" for c in it.get("capability_ids", []) if c in R.capabilities) or "none")]
             st.dataframe(pd.DataFrame(rows, columns=["Field", "Value"]).astype(str), hide_index=True, width="stretch")
             if it.get("rationale"):
                 st.caption(it["rationale"])
@@ -692,9 +757,20 @@ with tabs[5]:
         st.info("No review actions yet. Open a card and use the Human review panel.")
     c1, c2 = st.columns(2)
     c1.download_button("Download review_log.csv", review.to_csv(log), "review_log.csv", "text/csv", disabled=not log)
-    accepted = [e["idea_id"] for e in log if e["action"] == "accept"]
-    only = c2.toggle("Export accepted cards only", value=bool(accepted))
-    crm = review.crm_rows(RUN, R, accepted if only else None)
+    appr = review.approved(log)
+    outs = review.outcomes(log)
+    if outs:
+        st.markdown("**Outcomes recorded** (what feeds the quarterly review of scores, rules and data)")
+        orows = []
+        for iid, o in outs.items():
+            x = IDEAS.get(iid, {})
+            orows.append(dict(idea=iid, account=x.get("account", ""), offer=x.get("pattern", "") or "-", label=x.get("label", ""), outcome=o))
+        odf = pd.DataFrame(orows)
+        st.dataframe(odf, hide_index=True, width="stretch")
+        st.dataframe(odf.groupby(["offer", "outcome"]).size().reset_index(name="ideas"), hide_index=True, width="stretch")
+        st.caption("Each quarter: offers with repeated 'No interest' get their value scores reviewed; 'Idea wrong (data issue)' triggers a data fix; overturned do-not-pursue calls trigger a rule review; then the test set is rerun.")
+    only = c2.toggle("Export ideas approved for outreach only", value=bool(appr))
+    crm = review.crm_rows(RUN, R, appr if only else None)
     st.markdown(f"**CRM export** ({len(crm)} opportunities). Stage stays at Idea or Pre-qualified until the account team confirms Champion and Decision criteria.")
     if crm:
         st.dataframe(pd.DataFrame(crm), hide_index=True, width="stretch")
@@ -733,7 +809,7 @@ with tabs[6]:
 
 # ------------------------------------------------------------------ tab: data & sources
 with tabs[7]:
-    sub = st.tabs(["Signals", "Sources", "Gap matrix", "Incumbents and captives", "Buyers", "Capgemini today and offers", "Open pursuits (assumed)"])
+    sub = st.tabs(["Signals", "Sources", "Gap matrix", "Incumbents and captives", "Buyers", "Capgemini today and offers", "Open pursuits (assumed)", "Capability catalogue"])
     with sub[0]:
         rows = []
         for s_ in R.signals.values():
@@ -769,6 +845,10 @@ with tabs[7]:
     with sub[6]:
         st.warning("Capgemini's open pursuits and CRM data are internal. These five rows are ASSUMED, to show how overlap flags work.")
         st.dataframe(pd.DataFrame(R.pursuits.values()), hide_index=True, width="stretch")
+    with sub[7]:
+        st.markdown("**Capgemini's public automotive offer catalogue** (research step 2). Gemini matches each new idea to one to three of these; the evidence column says how strong the public proof is.")
+        st.dataframe(pd.DataFrame(R.capabilities.values()), hide_index=True, width="stretch",
+                     column_config={"source_url": st.column_config.LinkColumn("source")})
 
 
 # ------------------------------------------------------------------ tab: about

@@ -25,7 +25,7 @@ works without the key (offline mode, identical labels).
    - **Main file path:** `app.py`
    - **App URL:** choose something short, e.g. `anushka-demand-radar`
 4. Click **Advanced settings**:
-   - **Python version:** 3.12
+   - **Python version:** 3.13 (the version the app was tested on; 3.12 also works)
    - **Secrets:** paste this line, with your key:
      ```
      GEMINI_API_KEY = "your-key-here"
@@ -51,7 +51,7 @@ works without the key (offline mode, identical labels).
 
 | Symptom | Fix |
 |---|---|
-| Build fails while installing pandas | Advanced settings → Python 3.12, then **Reboot app** |
+| Build fails while installing packages | Python can only be changed by deleting the app and deploying again with Python 3.13 selected |
 | "Offline mode" although you set a key | Secrets must read exactly `GEMINI_API_KEY = "..."` (with quotes). Reboot the app |
 | Gemini quota error (429) during a demo | Nothing to do: the app falls back to the offline interpreter and the labels stay the same |
 | Text looks stale after a GitHub edit | ⋮ → **Reboot app** |

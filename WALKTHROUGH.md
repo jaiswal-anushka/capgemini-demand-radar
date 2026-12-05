@@ -20,8 +20,11 @@ messy inputs. Rules that you can audit set every label. A person signs off every
 - **Triggers**: grade badges; ✅ marks an A-grade, account-specific trigger from the last six months. Without one, nothing can be Pursue.
 - **Rules trace**: "R3 was checked and suppressed: B2 governs the agents BMW's hubs build; it does not build them."
 - **MEDDPICC 7/8**: BMW published its own decision criterion. Champion stays at 0: "the tool never claims to know who will sell for us inside the client". The discovery questions cover that gap.
+- **Capability matched** and **What is incremental**: "This is what we add to work already under way, and why the client should care."
+- Switch to **V2**: the red chip says **Adds to open pursuit OP-VW-01**. "This is not new demand. It goes to the pursuit owner as extra scope, and the header counts it separately."
+- **Evidence confidence** and **What is missing**: "The tool says what it does not know, and that list is the account team's to-do."
 - **Next step**: a warm channel only. German law (§7 UWG) rules out cold marketing email.
-- Human review → **Accept card**. The action is logged with time and reviewer.
+- Human review → tick the four checks → **Approve for outreach** (disabled until all four are ticked). Then **Record outcome**, e.g. "Meeting held". Every action is logged with time and reviewer.
 
 ## 4:30 Test an idea: the AI step (2 min)
 - **Trap: battery passport** → Interpret and test. Show the interpretation table: Gemini found the reason given (a regulation) and the signals it relies on. Then **Do not pursue, R4**: the deadline is not a buying signal, and certified Catena-X tools already exist.
@@ -32,7 +35,7 @@ messy inputs. Rules that you can audit set every label. A person signs off every
 ## 6:30 What-if (2 min)
 - **W1** → Run: "One verified fact, Capgemini Engineering confirmed as a VW supplier, moves V3 to Pursue."
 - **W3** → Run: "The scores reach Pursue now, but BMW's 12-month payback rule holds B3 at Validate first. Account rules beat generic scoring."
-- **W7** → Run: "If the EE-PDM contract is still live, Mercedes' new PLM.AI programme makes M4 a second Pursue. That is the cheapest fact to check at Mercedes."
+- **W7** → Run: "If the EE-PDM contract is still live, Mercedes' new PLM.AI programme makes M4 a second Pursue, and its evidence confidence rises. That is the cheapest fact to check at Mercedes."
 
 ## 8:30 Evaluation (1 min)
 - **Run evaluation**: 40 of 40 labels match the answer key, 26 of 26 scenarios pass, no critical misses.
@@ -51,4 +54,5 @@ messy inputs. Rules that you can audit set every label. A person signs off every
 | Where does the data come from? | 76 public sources, graded A/B/C, each fact in our own words with a link. No LinkedIn scraping, no client data. |
 | What would production need? | CRM and contract data for presence and access, a paid enterprise Gemini endpoint, a data-protection notice, quarterly refresh. |
 | Is this high-risk under the AI Act? | No. It ranks companies and offers, not people. Review and an audit log are built in anyway. |
+| How do outcomes improve the tool? | Each outcome is logged per offer. Each quarter, offers with low meeting or qualification rates lose weight, and a rule that kept blocking ideas that later won gets reviewed. |
 | How do you know it creates demand? | It does not prove that. The pilot measures: share of Pursue ideas accepted, meetings in 30 days, qualified pipeline at 90 days, DNP calls overturned. |

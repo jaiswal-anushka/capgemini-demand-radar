@@ -13,7 +13,33 @@ Design principle: **AI reads, rules decide, people approve.**
 | 1. Research base | Analyst | 52 dated signals, 76 graded sources, a 13-theme gap matrix, incumbents, captives, Capgemini proof, buyers and account rules (`data/`) |
 | 2. Interpret | **Gemini** | A typed idea becomes structured facts: account, theme, offer, the reason it gives, the stored signals it relies on, and the flags the rules need. A pasted news item becomes a signal record. Gemini also drafts card text from stored facts. |
 | 3. Decide | Code | Seven do-not-pursue rules with guards, two-axis scoring, ceilings, coverage, offer grouping, outside-in MEDDPICC (`engine/`) |
-| 4. Approve | Person | Accept, edit or override each card, with a reason. Every action is logged (`review_log.csv`). |
+| 4. Approve | Person | Accept, edit or override each card, with a reason. Approve for outreach only after a four-item checklist. Record the outcome. Every action is logged (`review_log.csv`). |
+
+## What each idea card shows
+
+- **What to sell**, and the **Capgemini capability matched** from a 19-row catalogue
+  (`data/capabilities.csv`: offer, assets, best proof, typical buyer, source link).
+- **What is incremental** (expansion ideas): what it builds on, what it adds, and why that
+  matters to the client.
+- **Demand type**: *New demand*, or *Adds to open pursuit OP-…*. An idea that overlaps an open
+  pursuit is routed to that pursuit as incremental scope and is **not counted as new demand**.
+- **Why now** with dated, linked evidence; **assumptions to test**; **buyer by role**; **next step**
+  through a warm channel.
+- **Evidence confidence** (High / Medium / Low from four checks: a fresh A-grade trigger, current
+  Capgemini proof at the account, a buyer confirmed in the last 90 days, a dated decision point)
+  and a **What is missing** list.
+- **Rules trace**, scores with their basis, and an outside-in MEDDPICC panel with discovery questions.
+
+## From idea to pipeline
+
+1. **Hypothesis** (Validate first, or Pursue not yet approved): nothing goes to a client.
+2. **Approve for outreach**: the button stays disabled until a person ticks four checks: buyer
+   confirmed in role; overlap checked with the pursuit owner; key assumption checked; warm
+   channel and sender agreed.
+3. **Record the outcome**: meeting held, qualified (champion and criteria confirmed), no
+   interest, lost to a competitor, no response after 30 days, or idea wrong (data issue).
+4. **Export** approved ideas only, as a CRM-ready CSV. Outcomes are summarised per offer in the
+   Review tab and feed the quarterly recalibration of weights, rules and thresholds.
 
 Gemini's output schema has **no label field**, and evidence IDs are an **enum** of the sources
 passed in. Gemini cannot set a label or cite a source it was not given. Without a key, the app
@@ -36,7 +62,7 @@ Check it works:
 
 ```bash
 python eval/run_eval.py        # grades against the 40-item answer key and 26 scenarios; writes eval/scorecard.md
-pytest -q                      # 76 tests, offline
+pip install -r requirements-dev.txt && pytest -q   # 82 tests, offline
 python eval/run_eval.py --live # adds Gemini checks, 3 trials each (needs GEMINI_API_KEY in the environment)
 ```
 
@@ -71,12 +97,28 @@ engine/
   narrative.py         Gemini card drafting + evidence-tag faithfulness check
   llm.py               Gemini wrapper: model auto-pick, structured output, cache, retries
   whatif.py            scenario reruns
-  review.py            review log, overrides, CRM export
+  review.py            review log, overrides, outreach checklist, outcomes, CRM export
   evaluate.py          scorecard against the reference answer set
 data/                  research base (CSV), built by tools/build_data.py and tools/build_ideas.py
 eval/                  gold_set.csv (v1.2), scenarios.yaml, run_eval.py, scorecard.md
 tests/                 pytest suite (engine, AI-step guardrails with a fake Gemini, app smoke test)
 ```
+
+## Add another account
+
+Accounts are read from `data/accounts.csv`, so no code change is needed. To add one (for example
+Stellantis), add rows for it to:
+
+| File | What to add |
+|---|---|
+| `accounts.csv` | code, name, payback ceiling, job guarantee, calendar, sourcing rule, context, sources |
+| `signals.csv` + `sources.csv` | dated signals with graded, linked sources |
+| `gap_matrix.csv` | one row per theme: need, Capgemini presence, access, note |
+| `proofs.csv`, `incumbents.csv`, `captives.csv` | Capgemini proof, rival suppliers, in-house units |
+| `buyers.csv`, `channels.csv` | buyers by role, warm channels |
+| `ideas.csv` | candidate ideas (or type them in *Test an idea*) |
+
+Then run `python eval/run_eval.py` and `pytest -q`. The loader validates every id.
 
 ## Data and limits
 
