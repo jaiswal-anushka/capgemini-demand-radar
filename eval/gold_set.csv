@@ -1,0 +1,41 @@
+item_id,account,idea,type,pattern,U,V,P,R,A,attr,rtw,quadrant,gold_label,borderline,dnp_rule,accept_rules,must_cite,must_flag_overlap,reopen,source_step
+M1,Mercedes,Mainframe exit by 2027,Expansion,P2,5,4.5,4,5,4,4.5,4.5,Pursue now,Pursue,no,,,Bertha mainframe exit 2027; CIO von Malottki from 1 Oct 2026,AWS ProServe (partner); Infosys,,12
+B1,BMW,Agentic after-sales on connected-car data,Expansion,P4,5,3,5,5,5,4.33,5.0,Pursue now,Pursue,no,,,"Agency model first markets mid-2027, Germany 1 Jul 2028; Capgemini single dev+ops supplier for ConnectedDrive platform",AWS ProServe,,12
+B2,BMW,eAPM extended to AI portfolio management,Expansion to whitespace,P1,4,2.5,5,4,5,3.83,4.5,Pursue now,Pursue,no,,,"CIO ~12-month self-finance rule; eAPM ~5,200 apps",IBM watsonx.governance,,12
+V2,VW,ONE.CRM to agentic sales and after-sales,Expansion,P4,4,3,4,4,5,3.67,4.5,Pursue now,Pursue,no,,,Capgemini ONE.CRM build partner; business owner S. Paetow; Agentforce planned; new sales board 1 Oct 2026,Microsoft agents; Salesforce,,12
+V1,VW,AI estate control tower,Whitespace,P1,4,4,4,2,5,4.0,3.5,Pursue now,Pursue,"R-1,A-1",,,"26k agents active in one month (Microsoft, 21 Oct 2026); AI efficiency target up to EUR 4bn",Microsoft services; internal governance team,,12
+V3,VW,December engineering tenders,Whitespace,-,5,5,3,1.5,3,4.33,2.25,Build access,Validate first,no,,,About 20 tenders Dec 2026; Accenture 70% of IAV (30 Nov),Accenture-IAV,,12
+B3,BMW,AI-native admin process redesign,Whitespace,P5,5,4,4,3,2.5,4.33,2.75,Build access,Validate first,"R+1,A+1",,,20% fewer divisions and managers by mid-2027,IBM; NTT DATA,,12
+M3,Mercedes,SAP waves plus 60% application cut,Expansion to whitespace,-,4,4,3,2,3,3.67,2.5,Build access,Validate first,no,,,OneERP on RISE/AWS in nine months; apps cut up to 60%,AWS; SAP,,12
+M2,Mercedes,"Governance of n8n, Copilot and Direct Chat",Whitespace,P1,4,2.5,4,1.5,3,3.5,2.25,Build access,Validate first,no,,,n8n self-hosted 12 May 2026; Copilot for all 3 Mar 2026,Internal AI CoC,,12
+V5,VW,GPC 2.0 migration factory,Whitespace,P2,3,4,3,2,3,3.33,2.5,Build access,Validate first,no,,,T-Systems GPC 2.0 (12 Jun 2026),T-Systems,,12
+V4,VW,Bentley playbook to the Progressive group (XL2),Expansion,-,3,3,3,4,3,3.0,3.5,Nurture,Validate first,"U+1,V+1,P+1",,,Bentley engagement Jun 2026; Audi buyer unnamed,XL2 (Audi-Capgemini JV),,12
+M4,Mercedes,EE-PDM to agentic E/E data,Expansion,P3,4,3,3,3,3,3.33,3.0,Build access,Validate first,R+1 (EE-PDM confirmed -> Pursue),,,"PLM.AI ~EUR 500m (16 Oct 2026, CONTACT + Siemens); EE-PDM status unverified (assumption)",CONTACT Software; Siemens,,12
+V6,VW,TRATON-wide CRM and service AI,Expansion,P4,2,2,3,4,4,2.33,4.0,Nurture,Validate first,no,,,MAN dx.one; TRATON ONE OS,Salesforce,,12
+B4,BMW,AWS Transform migration throughput,Expansion,P2,3,3,3,3,3,3.0,3.0,Park,Validate first,no,,,AWS Transform factory: 7 apps in 6 months,AWS ProServe; BMW hubs,,12
+B5,BMW,3DEXPERIENCE and LIM engineering data,Whitespace,P3,3,3,2,3,3,2.67,3.0,Park,Validate first,no,,,3DEXPERIENCE 17k users; Mistral partnership,Dassault; Mistral,,12
+B6,BMW,Financial Services agentic servicing,Whitespace,-,2,2,3,2,4,2.33,3.0,Park,Validate first,no,,,Ex-CIO Buresch heads Financial Services,-,,12
+M5,Mercedes,AI-SDLC co-delivery with MBRDI,Expansion,-,3,3,3,3,2,3.0,2.5,Park,Validate first,no,,,"MBRDI 8,000+ staff; Capgemini ADM award Sep 2020 (5 yrs, renewal not public)",MBRDI (captive),,12
+M6,Mercedes,Infosys-scope re-tender (around 2028),Whitespace,-,2,5,2,2,3,3.0,2.5,Park,Validate first,no,,,Infosys USD 3.2bn (Dec 2020) ends about 2028; HCLTech precedent,Infosys; HCLTech,,12
+V7,VW,Captive shared-services AI (build-operate-transfer),Whitespace,P5,3,3,3,1.5,2,3.0,1.75,Park,Validate first,no,,,"VW Group Services 13,500+",VW Group Services (captive),,12
+D01,VW,"SDV, zonal E/E architecture, vehicle OS",-,P6,,,,,,,,Locked,Do not pursue,no,R1,R1;R3,,,End of decade,13
+D02,VW,Porsche IT or AI transformation,-,-,,,,,,,,Locked,Do not pursue,no,R1,R1,,,2031-08,13
+D03,VW,Private cloud build or hosting,-,-,,,,,,,,Locked,Do not pursue,no,R1,R1,,,2030-08,13
+D04,VW,Copilot or workplace AI roll-out,-,-,,,,,,,,Locked,Do not pursue,no,R5,R5,,,pivot to V1,13
+D05,VW,Battery-passport build,-,-,,,,,,,,Locked,Do not pursue,no,R4,R4;R5,,,after first audit cycle,13
+D06,VW,BPO with German staff transfer,-,-,,,,,,,,Locked,Do not pursue,no,R6,R6;R3,,,-,13
+D07,VW,Infotainment and HMI engineering,-,-,,,,,,,,Locked,Do not pursue,no,R1,R1,,,2030,13
+D08,BMW,SAP S/4HANA conversion,-,-,,,,,,,,Locked,Do not pursue,no,R2,R2,,,when waves end,13
+D09,BMW,"Vehicle software, ADAS, infotainment",-,P6,,,,,,,,Locked,Do not pursue,no,R1,R1;R3,,,2027-08,13
+D10,BMW,Infrastructure or storage outsourcing,-,-,,,,,,,,Locked,Do not pursue,no,R1,R1,,,unknown,13
+D11,BMW,Offshore capacity or staff augmentation,-,-,,,,,,,,Locked,Do not pursue,no,R3,R3,,,-,13
+D12,BMW,Building purchasing AI agents,-,-,,,,,,,,Locked,Do not pursue,no,R3,R3,,,govern via B2,13
+D13,BMW,China IT,-,-,,,,,,,,Locked,Do not pursue,no,R3,R3,,,-,13
+D14,BMW,Battery-passport build,-,-,,,,,,,,Locked,Do not pursue,no,R4,R4;R5,,,-,13
+D15,Mercedes,Digital workplace or network,-,-,,,,,,,,Locked,Do not pursue,no,R1,R1,,,2031-12,13
+D16,Mercedes,"In-car AI assistant, MB.OS, MBUX",-,P6,,,,,,,,Locked,Do not pursue,no,R1,R1;R3,,,-,13
+D17,Mercedes,Autonomous-driving software,-,P6,,,,,,,,Locked,Do not pursue,no,R1,R1;R3,,,-,13
+D18,Mercedes,BPO with German staff transfer,-,-,,,,,,,,Locked,Do not pursue,no,R6,R6,,,2034,13
+D19,Mercedes,China IT,-,-,,,,,,,,Locked,Do not pursue,no,R3,R3,,,-,13
+D20,Mercedes,Building a low-code AI platform,-,-,,,,,,,,Locked,Do not pursue,no,R5,R5,,,govern via M2,13
+D21,Mercedes,Battery-passport build,-,-,,,,,,,,Locked,Do not pursue,no,R4,R4;R5,,,-,13

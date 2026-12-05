@@ -1,0 +1,6 @@
+channel_id,name
+client_contact,Existing client contact (delivery or account team)
+partner_cosell,"Partner co-sell (AWS, Microsoft, SAP or Salesforce account team)"
+briefing,Executive briefing or event
+tender,Response to an open tender
+letter,Letter or proposal to a named role

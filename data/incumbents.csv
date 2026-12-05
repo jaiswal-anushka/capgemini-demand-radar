@@ -1,0 +1,13 @@
+incumbent_id,account,theme_id,subtheme,unit,holder,lock_type,contract_end,scope,evidence_signal_ids,reopen_watch
+I-VW-01,VW,T10,sdv,,Rivian (RV Tech JV) and Xpeng; CARIAD integrates,platform_choice,2030-12-31,"SDV, zonal E/E architecture, vehicle OS",VW-S14,Next E/E architecture generation (end of decade)
+I-VW-02,VW,,,Porsche,TCS with MHP (EUR 1.25bn over five years),contract,2031-08-31,Porsche IT and AI transformation,VW-S12,About 2031-08
+I-VW-03,VW,T12,private_cloud,,T-Systems (GPC 2.0); AWS DPP extended to about 2030,contract,2030-08-31,"Private cloud build, hosting and factory cloud",VW-S10;VW-S11,About 2030-08 (DPP)
+I-VW-04,VW,T10,infotainment,,HCLTech with e.solutions,contract,2030-06-30,Infotainment and HMI engineering,VW-S13,About 2030
+I-BMW-01,BMW,T3,,,SAP (Solution Delivery Center runs the RISE migration factory),platform_self_delivery,,SAP S/4HANA conversion,BMW-S08,If SAP or BMW name SI partners for later waves
+I-BMW-02,BMW,T10,,,"Qualcomm, Momenta, Alexa+; LTTS to about 2027-08",platform_choice,,"Vehicle software, ADAS, infotainment",BMW-S10,2027-08 (LTTS term)
+I-BMW-03,BMW,T9,,,Kyndryl lead integrator with NetApp,contract,,Infrastructure and storage outsourcing,BMW-S09,Contract end unknown
+I-MB-01,Mercedes,T9,workplace,,"HCLTech (USD 1.14bn, Jul 2026 to Dec 2031, +5-year option)",contract,2031-12-31,Digital workplace and network,MB-S07,Watch from 2029-12
+I-MB-02,Mercedes,T10,,,"Google, Microsoft, NVIDIA; MBRDI",platform_choice,,"In-car AI, MB.OS, MBUX, automated driving",MB-S12,Next MB.OS generation
+I-MB-03,Mercedes,T9,app_support,,Infosys (eight-year contract from Dec 2020),contract,2028-12-31,Application support and maintenance,MB-S08,Re-tender about 2028 (idea M6)
+I-MB-04,Mercedes,T3,,,SAP and AWS (RISE on AWS),platform_self_delivery,,SAP migration waves,MB-S03,Waves beyond owners' capacity
+I-MB-05,Mercedes,T4,plm_core,,CONTACT Software and Siemens (PLM.AI platform owners),platform_self_delivery,,PLM.AI core platform build,MB-S06,If E/E data migration is left to partners

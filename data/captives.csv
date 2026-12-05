@@ -1,0 +1,9 @@
+captive_id,account,captive,theme_id,unit,core_scope,source_id
+C-VW-01,VW,CARIAD,T10,,Vehicle software integration,S18
+C-VW-02,VW,"VW Group Services (13,500+ staff)",T11,,"Accounting, quality, logistics and data-engineering shared services",S22
+C-VW-03,VW,"VW Group Digital Solutions India (3,800+)",T5,,IT and engineering capacity,S26
+C-BMW-01,BMW,"Critical TechWorks, TechWorks India (Tata), TechWorks Romania (NTT DATA)",T5,,Offshore IT and software capacity,S53
+C-BMW-02,BMW,BMW TechWorks Romania (NTT DATA JV),T1,,Building AI agents for the business (built AIconic),S33
+C-BMW-03,BMW,BMW China IT and LingYue Digital,,China,All China IT on local stacks,S53
+C-MB-01,Mercedes,MBRDI (Mercedes-Benz Research and Development India),T5,,Engineering and IT delivery capacity,S78
+C-MB-02,Mercedes,Mercedes-Benz China board and local IT,,China,All China IT on local stacks,S77

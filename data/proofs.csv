@@ -1,0 +1,15 @@
+proof_id,account,theme_id,unit,what,level,proof_date,vehicle_status,source_id
+PF-VW-01,VW,T7,,ONE.CRM: Capgemini was strategic consulting and implementation partner for VW's global Salesforce CRM template (built with CARIAD).,named,2025-03,unverified,S08
+PF-VW-02,VW,T8,Bentley,"Bentley digital transformation lead: Crewe manufacturing systems, back office, data and AI foundation.",named,2026-06-29,current,S19
+PF-VW-03,VW,T3,Audi,"XL2, the Audi-Capgemini joint venture for SAP S/4HANA and cloud services.",named,2020,current,S20
+PF-VW-04,VW,T7,TRATON,MAN dx.one Salesforce programme (shown at Dreamforce 2025).,adjacent,2025-10,unverified,S08
+PF-BMW-01,BMW,T6,,"ConnectedDrive vehicle-connectivity platform on AWS: Capgemini designed it and is the single development and operations supplier, 24/7.",named,2025-04,current,S45
+PF-BMW-02,BMW,T6,,Cloud-native connected-car analytics platform.,named,2026-02-13,current,S46
+PF-BMW-03,BMW,T6,,"ISPI Next dealer after-sales IT service desk (Germany, Poland, China).",named,,unverified,S47
+PF-BMW-04,BMW,T1,,"eAPM cloud assessment of about 5,200 applications with about 1,300 application managers.",adjacent,2022,current,S48
+PF-BMW-05,BMW,T11,,Process mining for the IT User Care Center; complaints cut by 53%.,adjacent,,unverified,S49
+PF-MB-01,Mercedes,T2,,"GO2Cloud: Global Ordering (about 5m lines of Java/COBOL, about half the mainframe estate) moved to AWS with gen AI; shown at re:Invent 2025.",named,2025-12,current,S74
+PF-MB-02,Mercedes,T4,,"Automated-driving big-data platform, developed and run since 2019, extended 2022.",named,2022,current,S73
+PF-MB-03,Mercedes,T4,,EE-PDM: Capgemini maintained the E/E product data system since 2008; last public extension ran to 2024.,named,2021-07-29,unverified,S71
+PF-MB-04,Mercedes,T5,,"MBRDI application development and maintenance award, Sep 2020, five years; renewal not public.",named,2020-09-23,lapsed,S72
+PF-GEN-01,All,T2,,"Mainframe modernisation with AWS Transform, backed by 16,000 mainframe specialists.",elsewhere,2025,,S85

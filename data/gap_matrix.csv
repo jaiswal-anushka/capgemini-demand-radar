@@ -1,0 +1,40 @@
+account,theme_id,need,presence,access,note
+VW,T1,High,Absent,Open,"330k Copilot users, 26k agents active in a month, 1,200+ AI apps, EUR 4bn target; no SI named for governance"
+VW,T2,High,Absent,Contested,Mainframe is one of five platforms; GPC 2.0 migrations; CGI and T-Systems
+VW,T3,Medium,Adjacent,Contested,In-house S/4 Transformation Factory with Natuvion; XL2 (Audi SAP)
+VW,T4,High,Absent,Contested,Dassault AI engineering environment; CGI MARV1N; Accenture-IAV
+VW,T5,High,Absent,Contested,About 20 tenders Dec 2026; providers to be halved; Accenture-IAV
+VW,T6,Medium,Adjacent,Open,Scorpion after-sales analytics; ONE.CRM next door
+VW,T7,High,Named,Open,ONE.CRM; BEV orders +39%; new sales board from 1 Oct 2026
+VW,T8,Medium,Adjacent,Contested,DPP and Genius on AWS; Bentley manufacturing systems (Capgemini)
+VW,T9,Low,Absent,Locked,T-Systems GPC 2.0; AWS DPP to about 2030
+VW,T10,High,Absent,Locked,"Rivian (RV Tech), Xpeng CEA, CARIAD integrator"
+VW,T11,Medium,Absent,Contested,"VW Group Services 13,500+; EUR 31bn programme; captive preference"
+VW,T12,Medium,Absent,Contested,Fabric data foundation; GPC 2.0 sovereignty
+VW,T13,Low,Absent,Contested,Battery passport served by Catena-X ecosystem tools
+BMW,T1,High,Adjacent,Open,"12-month payback rule, EUR 1.2bn value by 2028; Capgemini runs eAPM (~5,200 apps)"
+BMW,T2,Medium,Adjacent,Contested,"AWS Transform factory (7 apps in 6 months), AWS ProServe and hubs"
+BMW,T3,Medium,Absent,Locked,SAP runs BMW's RISE migration factory
+BMW,T4,High,Adjacent,Contested,"3DEXPERIENCE for 17k users, Mistral; Capgemini effectivity control"
+BMW,T5,Medium,Absent,Contested,"8,000 cuts mostly admin and development; JV hubs"
+BMW,T6,High,Named,Open,"ConnectedDrive backend, analytics platform (Feb 2026), ISPI Next"
+BMW,T7,High,Adjacent,Open,"Agency model first markets mid-2027 (Germany Jul 2028), AI backbone; SI unknown"
+BMW,T8,Medium,Adjacent,Contested,"iFACTORY, Physical AI centre; Capgemini IoT distribution tracking"
+BMW,T9,Low,Absent,Locked,Kyndryl/NetApp storage; JV hubs
+BMW,T10,High,Absent,Locked,"Qualcomm, Momenta, Alexa+, LTTS"
+BMW,T11,High,Adjacent,Contested,20% management cut using AI by mid-2027; Capgemini process mining; IBM and NTT DATA
+BMW,T12,Medium,Adjacent,Contested,Cloud Data Hub 20+ PB; AWS ProServe
+BMW,T13,Low,Absent,Contested,Battery passport served by Catena-X ecosystem tools
+Mercedes,T1,Medium,Absent,Contested,"n8n self-hosted, Copilot for all, Direct Chat; strong internal AI unit"
+Mercedes,T2,High,Named,Open,Bertha mainframe exit 2027; GO2Cloud moved about half the estate
+Mercedes,T3,High,Absent,Contested,RISE on AWS waves after OneERP; applications cut by up to 60%
+Mercedes,T4,High,Named,Contested,"EE-PDM (status after 2024 to verify), PLM.AI with CONTACT and Siemens; MBRDI"
+Mercedes,T5,Medium,Named,Contested,MBRDI ADM award Sep 2020 (five years); captive grows
+Mercedes,T6,Medium,Absent,Open,No after-sales AI SI visible
+Mercedes,T7,Medium,Absent,Contested,Gemini virtual assistant; Microsoft
+Mercedes,T8,Medium,Absent,Contested,"MO360 on Azure, Celonis, NVIDIA"
+Mercedes,T9,High,Absent,Contested,HCLTech workplace locked to 2031; Infosys application scope about 2028
+Mercedes,T10,High,Absent,Locked,"MB.OS with Google, NVIDIA, MBRDI"
+Mercedes,T11,Medium,Absent,Contested,Exit wave Dec 2026-Sep 2027; job guarantee to 2034
+Mercedes,T12,Medium,Absent,Contested,Cloud by 2032; Azure and AWS
+Mercedes,T13,Low,Absent,Contested,Battery passport served by Catena-X ecosystem tools
