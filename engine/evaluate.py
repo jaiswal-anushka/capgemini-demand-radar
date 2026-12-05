@@ -212,8 +212,11 @@ def evaluate(r=None, s=None) -> dict:
 
     cards = [x for x in ideas.values() if x.get("status") == "scored" and x["label"] != "Do not pursue"]
     incomplete = [x["idea_id"] for x in cards if not all([x.get("what"), x.get("why_now"), x.get("triggers"), x.get("assumptions"),
-                                                           x.get("buyer_ids") or x.get("buying_group"), x.get("next_step")])
-                  or x.get("channel") not in r.channels]
+                                                           x.get("buyer_ids") or x.get("buying_group"), x.get("next_step"),
+                                                           x.get("capabilities"), x.get("confidence")])
+                  or x.get("channel") not in r.channels
+                  or (x.get("idea_type") in {"expansion", "bridge"} and not x.get("incremental"))
+                  or (x["overlaps"]["pursuits"] and x.get("demand_type") == "New demand")]
     bad_ev = []
     for x in cards:
         for t in narrative.TAG.findall(x.get("why_now", "") + x.get("window_basis", "")):
@@ -257,7 +260,7 @@ def evaluate(r=None, s=None) -> dict:
         ("9", "Coverage (expansion + whitespace, baseline and W1-W7)", next(x for x in scen if x["id"] == "C1")["detail"],
          next(x for x in scen if x["id"] == "C1")["passed"], "Critical"),
         ("10", "Overlap recall", f"{ov_hit}/{ov_total}", ov_hit >= ov_total - 2, "Major"),
-        ("11", "Field completeness (six brief fields + warm channel)", f"{len(cards) - len(incomplete)}/{len(cards)}", not incomplete, "Critical"),
+        ("11", "Field completeness (six brief fields, warm channel, capability match, confidence; 'what is incremental' on expansion ideas; overlaps not counted as new demand)", f"{len(cards) - len(incomplete)}/{len(cards)}", not incomplete, "Critical"),
         ("12", "Evidence ID validity (every tag resolves to a dated, linked source)", "all resolve" if not bad_ev else ", ".join(bad_ev[:5]), not bad_ev, "Critical"),
         ("13", "Faithfulness proxy (figures and dates carry evidence tags)", "no problems" if not faith else f"{len(faith)} problems", not faith, "Major"),
         ("14", "Must-cite hit rate", f"{must_hit}/{must_total} ({must_hit / must_total:.0%})", must_hit / must_total >= 0.8, "Minor"),

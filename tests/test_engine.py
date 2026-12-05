@@ -168,3 +168,48 @@ def test_next_steps_are_warm_channels_only():
         if x.get("status") == "scored":
             assert x["channel"] in R.channels
             assert "email" not in x["next_step"].lower()
+
+
+def test_expansion_ideas_say_what_is_incremental():
+    for x in BASE["ideas"].values():
+        if x.get("status") == "scored" and x["idea_type"] in {"expansion", "bridge"}:
+            assert "Builds on:" in x["incremental"] and "Adds:" in x["incremental"] and "Why it matters:" in x["incremental"]
+
+
+def test_overlap_with_open_pursuit_is_not_new_demand():
+    from engine import review
+    for x in BASE["ideas"].values():
+        if x["overlaps"]["pursuits"]:
+            assert x["demand_type"].startswith("Adds to open pursuit")
+    rows = {r_["idea_id"]: r_ for r_ in review.crm_rows(BASE, R)}
+    assert "do not count as new demand" in rows["V2"]["demand_type"]
+    assert rows["B2"]["demand_type"] == "New demand"
+
+
+def test_every_scored_idea_matches_a_capability_and_has_confidence():
+    for x in BASE["ideas"].values():
+        if x.get("status") == "scored":
+            assert x["capabilities"] and all(c in R.capabilities for c in x["capabilities"])
+            assert x["confidence"]["level"] in {"High", "Medium", "Low"}
+    assert BASE["ideas"]["B2"]["confidence"]["level"] == "High"
+    assert "Contract status unverified: ONE.CRM" in BASE["ideas"]["V2"]["confidence"]["missing"]
+
+
+def test_confidence_moves_when_a_fact_is_confirmed():
+    sc = whatif.load_scenarios()["what_if"]["W7"]
+    r2, s2, _ = whatif.apply(R, S, sc["changes"])
+    after = pipeline.run(r2, s2)["ideas"]["M4"]["confidence"]
+    assert after["passed"] > BASE["ideas"]["M4"]["confidence"]["passed"]
+
+
+def test_outreach_gate_and_outcomes():
+    from engine import review
+    log = [review.entry("me", "B2", "approve_outreach", "outreach", "", "approved", "all checks"),
+           review.entry("me", "B2", "outcome", "outcome", "", "Meeting held", "CIO office")]
+    assert review.approved(log) == ["B2"]
+    assert review.outcomes(log) == {"B2": "Meeting held"}
+    assert [r_["idea_id"] for r_ in review.crm_rows(BASE, R, review.approved(log))] == ["B2"]
+
+
+def test_accounts_come_from_the_accounts_file():
+    assert data.ACCOUNTS == [a for a in R.accounts]

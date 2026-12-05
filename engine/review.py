@@ -13,7 +13,15 @@ import io
 from pathlib import Path
 
 LOG_COLS = ["timestamp", "reviewer", "idea_id", "action", "field", "before", "after", "reason", "seconds_on_card", "flag"]
-ACTIONS = ["accept", "edit", "override", "reopen", "data_flag", "meddpicc"]
+ACTIONS = ["accept", "edit", "override", "reopen", "data_flag", "meddpicc", "approve_outreach", "outcome"]
+OUTREACH_CHECKS = [
+    "Buyer confirmed in role by the account team",
+    "Overlap checked with the open-pursuit owner, or none exists",
+    "Key assumption on the card checked",
+    "Warm channel and sender agreed (no cold email)",
+]
+OUTCOMES = ["Meeting held", "Qualified (champion and criteria confirmed)", "No interest", "Lost to a competitor",
+            "No response after 30 days", "Idea wrong (data issue)"]
 RUBBER_STAMP_SECONDS = 30
 
 
@@ -61,8 +69,22 @@ def load(path: Path) -> list[dict]:
         return list(csv.DictReader(f))
 
 
-CRM_COLS = ["account", "idea_id", "opportunity_name", "stage", "label", "decision_window_end", "value_class",
-            "next_step", "channel", "partner", "meddpicc_score", "meddpicc_detail", "evidence_links", "basis"]
+def approved(log: list[dict]) -> list[str]:
+    return list(dict.fromkeys(e["idea_id"] for e in log if e["action"] == "approve_outreach"))
+
+
+def outcomes(log: list[dict]) -> dict:
+    """Latest recorded outcome per idea."""
+    out = {}
+    for e in log:
+        if e["action"] == "outcome":
+            out[e["idea_id"]] = e["after"]
+    return out
+
+
+CRM_COLS = ["account", "idea_id", "opportunity_name", "demand_type", "stage", "label", "confidence",
+            "decision_window_end", "value_class", "capabilities", "next_step", "channel", "partner", "meddpicc_score",
+            "meddpicc_detail", "evidence_links", "basis"]
 
 
 def crm_rows(results: dict, r, accepted_only: list[str] | None = None) -> list[dict]:
@@ -78,8 +100,13 @@ def crm_rows(results: dict, r, accepted_only: list[str] | None = None) -> list[d
             if t["url"]:
                 links.append(f"{t['signal_id']} {t['url']}")
         rows.append(dict(account=x["account"], idea_id=iid, opportunity_name=f"{x['account']} - {x['title']}",
-                         stage=m.get("stage", "Idea"), label=x["label"], decision_window_end=x.get("window_end", ""),
-                         value_class=x.get("value_class", ""), next_step=x.get("next_step", ""),
+                         demand_type=x.get("demand_type", "") + ("" if x.get("demand_type") == "New demand"
+                                                                   else " (add incremental scope to that pursuit; do not count as new demand)"),
+                         stage=m.get("stage", "Idea"), label=x["label"],
+                         confidence=(x.get("confidence") or {}).get("level", ""),
+                         decision_window_end=x.get("window_end", ""), value_class=x.get("value_class", ""),
+                         capabilities="; ".join(f"{c} {r.capabilities[c]['offer']}" for c in x.get("capabilities", []) if c in r.capabilities),
+                         next_step=x.get("next_step", ""),
                          channel=r.channels.get(x.get("channel", ""), ""), partner=x.get("partner", ""),
                          meddpicc_score=m.get("score", ""), meddpicc_detail="; ".join(f"{k}={v}" for k, v in (m.get("elements") or {}).items()),
                          evidence_links=" | ".join(links), basis="Tool pre-qualification; not a qualified forecast until Champion and Decision criteria are confirmed"))

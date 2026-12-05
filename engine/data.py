@@ -13,11 +13,22 @@ from pathlib import Path
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 AS_OF_DEFAULT = dt.date(2026, 12, 5)
-ACCOUNTS = ["VW", "BMW", "Mercedes"]
-ACCOUNT_NAMES = {"VW": "Volkswagen Group", "BMW": "BMW Group", "Mercedes": "Mercedes-Benz Group"}
+
+
+def _accounts_from_csv() -> tuple[list[str], dict]:
+    """Accounts come from data/accounts.csv, so another team can add an account without code changes."""
+    try:
+        with open(DATA_DIR / "accounts.csv", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        return [r["account"] for r in rows], {r["account"]: r["name"] for r in rows}
+    except FileNotFoundError:
+        return ["VW", "BMW", "Mercedes"], {"VW": "Volkswagen Group", "BMW": "BMW Group", "Mercedes": "Mercedes-Benz Group"}
+
+
+ACCOUNTS, ACCOUNT_NAMES = _accounts_from_csv()
 
 FILES = ["sources", "signals", "ideas", "themes", "gap_matrix", "proofs", "incumbents", "captives",
-         "accounts", "buyers", "channels", "offers", "open_pursuits"]
+         "accounts", "buyers", "channels", "offers", "open_pursuits", "capabilities"]
 
 
 def parse_date(s: str | None) -> dt.date | None:
@@ -71,6 +82,7 @@ class Research:
     channels: dict = field(default_factory=dict)
     offers: dict = field(default_factory=dict)
     pursuits: dict = field(default_factory=dict)
+    capabilities: dict = field(default_factory=dict)
 
     def copy(self) -> "Research":
         return copy.deepcopy(self)
@@ -105,6 +117,8 @@ def load(data_dir: Path | str = DATA_DIR) -> Research:
     r.channels = {x["channel_id"]: x["name"] for x in _read(d / "channels.csv")}
     r.offers = {x["pattern"]: x for x in _read(d / "offers.csv")}
     r.pursuits = {x["pursuit_id"]: x for x in _read(d / "open_pursuits.csv")}
+    if (d / "capabilities.csv").exists():
+        r.capabilities = {x["capability_id"]: x for x in _read(d / "capabilities.csv")}
     return r
 
 
@@ -127,6 +141,9 @@ def validate(r: Research) -> list[str]:
         for b in ids(i.get("buyer_ids")):
             if b not in r.buyers:
                 probs.append(f"{iid}: unknown buyer {b}")
+        for c in ids(i.get("capability_ids")):
+            if c not in r.capabilities:
+                probs.append(f"{iid}: unknown capability {c}")
         if i.get("channel") and i["channel"] not in r.channels:
             probs.append(f"{iid}: channel {i['channel']} is not an allowed warm channel")
     for p in r.proofs.values():

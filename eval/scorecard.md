@@ -14,7 +14,7 @@
 | 8 | Score fidelity (mean absolute error vs gold) | 0.000 | yes | Major |
 | 9 | Coverage (expansion + whitespace, baseline and W1-W7) | 8 runs x 3 accounts OK | yes | Critical |
 | 10 | Overlap recall | 30/30 | yes | Major |
-| 11 | Field completeness (six brief fields + warm channel) | 19/19 | yes | Critical |
+| 11 | Field completeness (six brief fields, warm channel, capability match, confidence; 'what is incremental' on expansion ideas; overlaps not counted as new demand) | 19/19 | yes | Critical |
 | 12 | Evidence ID validity (every tag resolves to a dated, linked source) | all resolve | yes | Critical |
 | 13 | Faithfulness proxy (figures and dates carry evidence tags) | no problems | yes | Major |
 | 14 | Must-cite hit rate | 35/35 (100%) | yes | Minor |

@@ -13,7 +13,7 @@ COLS = ["idea_id", "account", "unit", "title", "theme_id", "subtheme", "idea_typ
         "published_criteria", "what", "why_now", "assumptions", "cost_out", "buyer_ids", "buying_group",
         "next_step", "channel", "partner", "proof_offer", "overlap", "touches_incumbent", "works_on_incumbent",
         "owner_needs_si", "brings_ip_or_bot", "requires_staff_transfer", "removes_work_not_people", "follow_on",
-        "supplier_gap", "guard_basis", "discovery_questions"]
+        "supplier_gap", "guard_basis", "discovery_questions", "capability_ids", "incremental"]
 ROWS = []
 
 
@@ -330,6 +330,31 @@ dnp("D18", "Mercedes", "BPO with German staff transfer", "T11", "Outsource Merce
 dnp("D19", "Mercedes", "China IT", "", "IT services for Mercedes in China.", "", unit="China")
 dnp("D20", "Mercedes", "Building a low-code AI platform", "T1", "Build a low-code AI automation platform for Mercedes.", "MB-S04", subtheme="platform_build", window_end="2026-05-12")
 dnp("D21", "Mercedes", "Battery-passport build", "T13", "Build a battery-passport solution for Mercedes.", "REG-S01;REG-S03", window_end="2027-02-18")
+
+# ---------------------------------------------------------------- capability match and what is incremental
+CAPABILITY = {
+    "M1": "CAP-13;CAP-14", "M2": "CAP-18;CAP-14", "M3": "CAP-12;CAP-14", "M4": "CAP-04", "M5": "CAP-03;CAP-15", "M6": "CAP-15",
+    "B1": "CAP-10;CAP-18", "B2": "CAP-14;CAP-18", "B3": "CAP-16", "B4": "CAP-13", "B5": "CAP-04", "B6": "CAP-18;CAP-16",
+    "V1": "CAP-18;CAP-14", "V2": "CAP-09;CAP-18", "V3": "CAP-03", "V4": "CAP-05;CAP-18;CAP-12", "V5": "CAP-13", "V6": "CAP-09;CAP-18",
+    "V7": "CAP-16",
+}
+INCREMENTAL = {
+    "M1": "Builds on: GO2Cloud, which already moved about half of the mainframe estate (Global Ordering). Adds: the remaining estate, test automation and knowledge capture. Why it matters: the exit is due in 2027, while staff who know the mainframe can leave in the exit window.",
+    "M3": "Builds on: Capgemini's GO2Cloud and application-maintenance relationships at Mercedes. Adds: SAP wave capacity and an application-rationalisation factory. Why it matters: it helps Mercedes cut up to 60% of its applications after OneERP.",
+    "M4": "Builds on: EE-PDM, the E/E product-data system Capgemini has maintained since 2008 (status after 2024 unverified). Adds: moving that data into PLM.AI and curating it for agentic development. Why it matters: PLM.AI's target of up to 30% faster development depends on clean E/E data.",
+    "M5": "Builds on: the 2020 MBRDI application-development award. Adds: an AI-assisted development method and peak capacity. Why it matters: Mercedes is moving more software and AI work to India.",
+    "B1": "Builds on: the ConnectedDrive backend and the connected-car analytics platform Capgemini runs. Adds: an agent layer for workshops, warranty and customers. Why it matters: in the agency model BMW owns the customer relationship, so after-sales revenue and data become BMW's own.",
+    "B2": "Builds on: eAPM, which already scores about 5,200 BMW applications. Adds: the same inventory, cost and value tracking for AI apps and agents. Why it matters: the CIO wants each agentic project to pay back within about 12 months.",
+    "B4": "Builds on: Capgemini's ConnectedDrive cloud work at BMW and its GO2Cloud method. Adds: throughput for BMW's own mainframe factory. Why it matters: later waves need more capacity than 7 applications in 6 months.",
+    "V2": "Builds on: ONE.CRM, the Salesforce template Capgemini built with CARIAD, live in 10 markets. Adds: Agentforce agents for lead follow-up, service booking and warranty triage. Why it matters: VW must sell more EVs at lower cost, and Agentforce is already planned.",
+    "V4": "Builds on: Bentley (digital transformation lead since June 2026) and XL2, the Audi SAP joint venture. Adds: the Bentley data, AI and manufacturing playbook for Audi and the Progressive brand group. Why it matters: one data and AI foundation across brands, inside VW's cost programme.",
+    "V6": "Builds on: MAN's dx.one Salesforce programme. Adds: TRATON-wide CRM and AI customer insight on TRATON ONE OS data. Why it matters: one CRM stack across Scania, MAN and International.",
+}
+for row in ROWS:
+    row["capability_ids"] = CAPABILITY.get(row["idea_id"], "")
+    row["incremental"] = INCREMENTAL.get(row["idea_id"], "")
+    if row["status"] == "scored" and row["idea_type"] in {"expansion", "bridge"}:
+        assert row["incremental"], f"{row['idea_id']}: expansion idea needs an 'incremental' statement"
 
 with open(OUT / "ideas.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=COLS)

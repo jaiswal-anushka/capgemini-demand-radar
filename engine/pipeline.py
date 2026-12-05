@@ -10,6 +10,7 @@ interpret.py) and drafts text (engine/narrative.py); both feed this pipeline.
 from __future__ import annotations
 
 import datetime as dt
+import re
 from dataclasses import dataclass, field
 
 from . import meddpicc, rules, scoring
@@ -95,6 +96,55 @@ def evaluate_idea(r: Research, idea: dict, s: Settings) -> dict:
     return res
 
 
+def capabilities_for(r: Research, idea: dict) -> list[str]:
+    """The Capgemini capabilities an idea draws on: named on the idea (analyst or Gemini), else by theme."""
+    named = [c for c in ids(idea.get("capability_ids")) if c in r.capabilities]
+    if named:
+        return named
+    th = idea.get("theme_id", "")
+    return [c for c, row in r.capabilities.items() if th and th in ids(row.get("themes"))]
+
+
+def confidence(r: Research, res: dict, as_of: dt.date) -> dict:
+    """Evidence confidence from four checks, plus a plain list of what is still missing."""
+    acct = res.get("account")
+    proofs = [r.proofs[p] for p in ids(res.get("proof_ids")) if p in r.proofs and r.proofs[p]["account"] == acct]
+    confirmed = bool(res.get("proof_confirmed"))
+    proof_ok = confirmed or (any(p["vehicle_status"] == "current" for p in proofs)
+                             and not (res.get("criteria") or {}).get("notes"))
+    fresh = []
+    for b in res.get("buyers", []):
+        c = parse_date(b.get("confirmed_on"))
+        if b["status"] == "current" and c and (as_of - c).days <= 90:
+            fresh.append(b)
+    med = (res.get("meddpicc") or {}).get("elements", {})
+    checks = [
+        ("A-grade account trigger from the last six months", bool(res.get("qualifying_triggers")),
+         "No A-grade account trigger from the last six months"),
+        ("Capgemini proof with a current contract at this account", proof_ok,
+         "No Capgemini proof with a confirmed current contract here"),
+        ("Buyer named and confirmed within 90 days", bool(fresh), "No buyer confirmed in the last 90 days"),
+        ("Dated decision point", bool(med.get("decision_process")), "No dated decision point"),
+    ]
+    missing = [miss for _, ok, miss in checks if not ok]
+    for p in proofs:
+        if p["vehicle_status"] in {"unverified", "lapsed"} and not confirmed:
+            short = re.split(r"[:(,;]", p["what"])[0].strip()[:60]
+            missing.append(f"Contract status {p['vehicle_status']}: {short}")
+    for b in res.get("buyers", []):
+        if b["status"] == "current" and b not in fresh:
+            missing.append(f"{b['role']} not confirmed in the last 90 days")
+    if med and not med.get("decision_criteria"):
+        missing.append("Decision criteria not public")
+    if med and med.get("champion", 0) < 2:
+        missing.append("Champion unknown until discovery")
+    if "?" in (res.get("value_class") or ""):
+        missing.append("Deal size not sized by a person")
+    n = sum(ok for _, ok, _ in checks)
+    level = "High" if n == 4 else ("Medium" if n >= 2 else "Low")
+    return dict(level=level, passed=n, checks=[(name, ok) for name, ok, _ in checks], missing=list(dict.fromkeys(missing)))
+
+
 def _overlaps(r: Research, res: dict, by_id: dict) -> dict:
     acct, theme = res.get("account"), res.get("theme_id")
     pursuits = [p for p in r.pursuits.values()
@@ -122,6 +172,10 @@ def run(r: Research, s: Settings | None = None, extra_ideas: list[dict] | None =
     by_id = {x["idea_id"]: x for x in results}
     for x in results:
         x["overlaps"] = _overlaps(r, x, by_id)
+        x["capabilities"] = capabilities_for(r, x)
+        pur = x["overlaps"]["pursuits"]
+        x["demand_type"] = ("Adds to open pursuit " + ", ".join(p["pursuit_id"] for p in pur)) if pur else "New demand"
+        x["confidence"] = confidence(r, x, s.as_of) if x.get("criteria") and x["label"] != "Do not pursue" else None
 
     accounts = {}
     for a in ACCOUNTS:
